@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montazzaro | Scent of Gold</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#0b0b0b;
+    color:white;
+}
+
+/* HERO */
+header{
+    text-align:center;
+    padding:110px 20px;
+    background: linear-gradient(180deg, #d4af37, #0b0b0b);
+}
+
+header h1{
+    font-size:4.5rem;
+    letter-spacing:6px;
+    margin:0;
+}
+
+header p{
+    font-size:1.3rem;
+    color:#111;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* TAGLINE */
+.tagline{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.tagline h2{
+    color:#d4af37;
+    font-size:2.8rem;
+    margin-bottom:10px;
+}
+
+.tagline p{
+    max-width:700px;
+    margin:0 auto;
+    color:#bbb;
+    line-height:1.6;
+}
+
+/* PRICING */
+.products{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:60px 20px;
+}
+
+.card{
+    background:#151515;
+    border:1px solid rgba(212,175,55,0.6);
+    border-radius:16px;
+    padding:30px;
+    width:220px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#d4af37;
+}
+
+.card h3{
+    color:#d4af37;
+    font-size:1.4rem;
+}
+
+.price{
+    font-size:2rem;
+    margin-top:10px;
+}
+
+/* ORDER */
+.order{
+    max-width:600px;
+    margin:90px auto;
+    padding:0 20px;
+    text-align:center;
+}
+
+.order h2{
+    color:#d4af37;
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, select, textarea{
+    padding:14px;
+    border-radius:8px;
+    border:none;
+    font-size:1rem;
+    outline:none;
+}
+
+textarea{
+    min-height:110px;
+    resize:none;
+}
+
+button{
+    background:#d4af37;
+    border:none;
+    padding:14px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:8px;
+    font-size:1rem;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+/* ABOUT */
+.about{
+    text-align:center;
+    max-width:750px;
+    margin:100px auto;
+    padding:0 20px;
+}
+
+.about h2{
+    color:#d4af37;
+    font-size:2.2rem;
+}
+
+.about p{
+    color:#bbb;
+    line-height:1.7;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid #222;
+    color:#666;
+    font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MONTAZZARO</h1>
+    <p>Scent of Gold</p>
+</header>
+
+<section class="tagline">
+    <h2>Legacy</h2>
+    <p>
+        A refined fragrance house created with precision and intention.
+        Designed to leave a lasting impression — bold, clean, and unforgettable.
+    </p>
+</section>
+
+<section class="products">
+    <div class="card">
+        <h3>5 mL</h3>
+        <div class="price">$5</div>
+    </div>
+
+    <div class="card">
+        <h3>50 mL</h3>
+        <div class="price">$15</div>
+    </div>
+
+    <div class="card">
+        <h3>100 mL</h3>
+        <div class="price">$25</div>
+    </div>
+</section>
+
+<section class="order">
+    <h2>Place Your Order</h2>
+
+    <form action="https://formspree.io/f/xlgvqwop" method="POST">
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <select name="size" required>
+            <option value="5 mL - $5">5 mL — $5</option>
+            <option value="50 mL - $15">50 mL — $15</option>
+            <option value="100 mL - $25">100 mL — $25</option>
+        </select>
+
+        <input type="text" name="payment" value="Cash in person only" readonly>
+
+        <textarea name="details" placeholder="Pickup / Delivery details" required></textarea>
+
+        <button type="submit">Submit Order</button>
+
+    </form>
+</section>
+
+<section class="about">
+    <h2>About Montazzaro</h2>
+    <p>
+        Montazzaro is an independent fragrance house built on craftsmanship and identity.
+        Every scent is designed to reflect depth, elegance, and presence.
+    </p>
+</section>
+
+<footer>
+    © 2026 Montazzaro — Scent of Gold
+</footer>
+
+</body>
+</html>
