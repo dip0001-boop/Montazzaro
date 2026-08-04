@@ -3,230 +3,476 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Montazzaro | Scent of Gold</title>
 
 <style>
-body{
-    margin:0;
-    font-family: Arial, sans-serif;
-    background:#0b0b0b;
-    color:white;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Georgia", serif;
+}
+
+body {
+    background: #080808;
+    color: #f5e6b8;
+}
+
+/* NAV */
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+    background:#050505;
+    border-bottom:1px solid #8c6a22;
+}
+
+.logo {
+    font-size:32px;
+    letter-spacing:4px;
+    color:#d4af37;
+}
+
+nav button {
+    background:none;
+    color:#d4af37;
+    border:1px solid #d4af37;
+    padding:10px 20px;
+    cursor:pointer;
 }
 
 /* HERO */
-header{
+.hero {
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
     text-align:center;
-    padding:110px 20px;
-    background: linear-gradient(180deg, #d4af37, #0b0b0b);
+    padding:30px;
+    background:
+    radial-gradient(circle,#3a2b10,#080808 60%);
 }
 
-header h1{
-    font-size:4.5rem;
-    letter-spacing:6px;
-    margin:0;
-}
-
-header p{
-    font-size:1.3rem;
-    color:#111;
-    font-weight:bold;
-    margin-top:10px;
-}
-
-/* TAGLINE */
-.tagline{
-    text-align:center;
-    padding:40px 20px;
-}
-
-.tagline h2{
+.hero h1 {
+    font-size:70px;
     color:#d4af37;
-    font-size:2.8rem;
-    margin-bottom:10px;
+    letter-spacing:8px;
 }
 
-.tagline p{
-    max-width:700px;
-    margin:0 auto;
-    color:#bbb;
+.hero p {
+    margin:20px;
+    font-size:22px;
+}
+
+.gold-btn {
+    padding:15px 35px;
+    background:#d4af37;
+    color:black;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* PRODUCTS */
+
+section {
+    padding:70px 8%;
+}
+
+.title {
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+    color:#d4af37;
+}
+
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card {
+    background:#111;
+    border:1px solid #5e4515;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.card h2 {
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+.card p {
     line-height:1.6;
 }
 
-/* PRICING */
-.products{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:25px;
-    padding:60px 20px;
+.price {
+    margin:20px;
+    font-size:20px;
 }
 
-.card{
-    background:#151515;
-    border:1px solid rgba(212,175,55,0.6);
-    border-radius:16px;
-    padding:30px;
-    width:220px;
-    text-align:center;
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-5px);
-    border-color:#d4af37;
-}
-
-.card h3{
-    color:#d4af37;
-    font-size:1.4rem;
-}
-
-.price{
-    font-size:2rem;
-    margin-top:10px;
-}
-
-/* ORDER */
-.order{
-    max-width:600px;
-    margin:90px auto;
-    padding:0 20px;
-    text-align:center;
-}
-
-.order h2{
-    color:#d4af37;
-    font-size:2.5rem;
-    margin-bottom:20px;
-}
-
-form{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-}
-
-input, select, textarea{
-    padding:14px;
-    border-radius:8px;
-    border:none;
-    font-size:1rem;
-    outline:none;
-}
-
-textarea{
-    min-height:110px;
-    resize:none;
-}
-
-button{
+.card button {
+    padding:12px 25px;
     background:#d4af37;
     border:none;
-    padding:14px;
-    font-weight:bold;
     cursor:pointer;
-    border-radius:8px;
-    font-size:1rem;
 }
 
-button:hover{
-    opacity:0.85;
-}
+/* STORY */
 
-/* ABOUT */
-.about{
+.story {
     text-align:center;
-    max-width:750px;
-    margin:100px auto;
-    padding:0 20px;
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
 }
 
-.about h2{
+/* QUIZ */
+
+.quiz {
+    background:#111;
+    text-align:center;
+}
+
+select {
+    padding:12px;
+    margin:15px;
+    background:#000;
+    color:white;
+    border:1px solid #d4af37;
+}
+
+.result {
+    margin-top:20px;
+    font-size:22px;
+}
+
+/* CART */
+
+.cart {
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100%;
+    background:#111;
+    border-left:1px solid #d4af37;
+    padding:30px;
+    transition:.4s;
+    z-index:5;
+}
+
+.cart.open {
+    right:0;
+}
+
+.cart h2 {
     color:#d4af37;
-    font-size:2.2rem;
 }
 
-.about p{
-    color:#bbb;
-    line-height:1.7;
+.cart-item {
+    margin:20px 0;
+}
+
+.checkout {
+    width:100%;
+    padding:15px;
+    background:#d4af37;
+    border:none;
 }
 
 /* FOOTER */
-footer{
+
+footer {
     text-align:center;
     padding:30px;
-    border-top:1px solid #222;
-    color:#666;
-    font-size:0.9rem;
+    border-top:1px solid #5e4515;
 }
+
+@media(max-width:600px){
+.hero h1{
+font-size:45px;
+}
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>MONTAZZARO</h1>
-    <p>Scent of Gold</p>
-</header>
+<nav>
+<div class="logo">MONTAZZARO</div>
+<button onclick="openCart()">Cart 🛒</button>
+</nav>
 
-<section class="tagline">
-    <h2>Legacy</h2>
-    <p>
-        A refined fragrance house created with precision and intention.
-        Designed to leave a lasting impression — bold, clean, and unforgettable.
-    </p>
+
+<div class="hero">
+
+<div>
+<h1>MONTAZZARO</h1>
+<p>Scent of Gold</p>
+<p>
+Premium Eau de Parfum fragrances crafted for modern elegance.
+</p>
+
+<button class="gold-btn" onclick="scrollToProducts()">
+Discover Collection
+</button>
+
+</div>
+
+</div>
+
+
+<section id="products">
+
+<h2 class="title">The Collection</h2>
+
+<div class="products">
+
+
+<div class="card">
+
+<h2>Legacy</h2>
+
+<p>
+A timeless and sophisticated fragrance embodying elegance and refinement.
+Perfect for everyday wear and special occasions.
+</p>
+
+<div class="price">
+50ml — $25<br>
+100ml — $35
+</div>
+
+<button onclick="addCart('Legacy 50ml',25)">
+Add 50ml
+</button>
+
+<button onclick="addCart('Legacy 100ml',35)">
+Add 100ml
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Marshmallow Absolu</h2>
+
+<p>
+A warm and inviting fragrance with sweet, creamy character.
+Comfort and sophistication blended together.
+</p>
+
+<div class="price">
+50ml — $25<br>
+100ml — $35
+</div>
+
+<button onclick="addCart('Marshmallow Absolu 50ml',25)">
+Add 50ml
+</button>
+
+<button onclick="addCart('Marshmallow Absolu 100ml',35)">
+Add 100ml
+</button>
+
+</div>
+
+
+</div>
+
 </section>
 
-<section class="products">
-    <div class="card">
-        <h3>5 mL</h3>
-        <div class="price">$5</div>
-    </div>
 
-    <div class="card">
-        <h3>50 mL</h3>
-        <div class="price">$15</div>
-    </div>
 
-    <div class="card">
-        <h3>100 mL</h3>
-        <div class="price">$25</div>
-    </div>
+<section>
+
+<h2 class="title">Our Philosophy</h2>
+
+<div class="story">
+
+Montazzaro represents accessible luxury.
+Each fragrance is carefully crafted to provide a premium Eau de Parfum experience
+while remaining approachable for fragrance lovers.
+
+With sophisticated scents and refined presentation,
+Montazzaro invites you to discover your signature fragrance.
+
+</div>
+
 </section>
 
-<section class="order">
-    <h2>Place Your Order</h2>
 
-    <form action="https://formspree.io/f/xlgvqwop" method="POST">
 
-        <input type="text" name="name" placeholder="Full Name" required>
 
-        <select name="size" required>
-            <option value="5 mL - $5">5 mL — $5</option>
-            <option value="50 mL - $15">50 mL — $15</option>
-            <option value="100 mL - $25">100 mL — $25</option>
-        </select>
+<section class="quiz">
 
-        <input type="text" name="payment" value="Cash in person only" readonly>
+<h2 class="title">Find Your Fragrance</h2>
 
-        <textarea name="details" placeholder="Pickup / Delivery details" required></textarea>
 
-        <button type="submit">Submit Order</button>
+<select id="style">
 
-    </form>
+<option value="">
+Choose your style
+</option>
+
+<option value="classic">
+Classic & refined
+</option>
+
+<option value="warm">
+Warm & comforting
+</option>
+
+</select>
+
+
+<br>
+
+<button class="gold-btn" onclick="recommend()">
+Find My Scent
+</button>
+
+
+<div class="result" id="result"></div>
+
+
 </section>
 
-<section class="about">
-    <h2>About Montazzaro</h2>
-    <p>
-        Montazzaro is an independent fragrance house built on craftsmanship and identity.
-        Every scent is designed to reflect depth, elegance, and presence.
-    </p>
-</section>
+
+
+<div class="cart" id="cart">
+
+<h2>Your Cart</h2>
+
+<div id="cartItems">
+Your cart is empty.
+</div>
+
+<h3 id="total">
+Total: $0
+</h3>
+
+<br>
+
+<button class="checkout">
+Proceed To Checkout
+</button>
+
+</div>
+
+
 
 <footer>
-    © 2026 Montazzaro — Scent of Gold
+
+© 2026 Montazzaro  
+<br>
+Premium Eau de Parfum
+
 </footer>
+
+
+
+<script>
+
+let cart=[];
+let total=0;
+
+
+function addCart(item,price){
+
+cart.push(item);
+total+=price;
+
+updateCart();
+
+}
+
+
+function updateCart(){
+
+let box=document.getElementById("cartItems");
+
+if(cart.length===0){
+box.innerHTML="Your cart is empty.";
+}
+else{
+
+box.innerHTML="";
+
+cart.forEach(x=>{
+box.innerHTML+=
+`<div class="cart-item">${x}</div>`;
+});
+
+}
+
+document.getElementById("total").innerHTML=
+"Total: $" + total;
+
+}
+
+
+
+function openCart(){
+
+document.getElementById("cart")
+.classList.toggle("open");
+
+}
+
+
+
+function scrollToProducts(){
+
+document.getElementById("products")
+.scrollIntoView();
+
+}
+
+
+
+function recommend(){
+
+let choice=document.getElementById("style").value;
+
+let result=document.getElementById("result");
+
+
+if(choice==="classic"){
+
+result.innerHTML=
+"Your match: Legacy — timeless sophistication and refined elegance.";
+
+}
+
+else if(choice==="warm"){
+
+result.innerHTML=
+"Your match: Marshmallow Absolu — warm comfort with a sophisticated presence.";
+
+}
+
+else{
+
+result.innerHTML=
+"Please select your fragrance style.";
+
+}
+
+}
+
+
+</script>
+
 
 </body>
 </html>
